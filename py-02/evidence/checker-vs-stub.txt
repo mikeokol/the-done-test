@@ -1,0 +1,44 @@
+{"kind": "check", "name": "import-interface-and-silence", "passed": true}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "fixture/ready", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected ' \\tCaf\u00e9 \u2014 \u6771\u4eac\\r\\nsecond line\\r\\n ', got 'stub'", "name": "fixture/unicode-crlf", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'None', got 'stub'", "name": "fixture/literal-none", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'Traceback (most recent call last):\\nValueError: example candidate\\n', got 'stub'", "name": "fixture/traceback-text", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'UNKNOWN', got 'RESULT_READY'", "name": "fixture/metadata-missing", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-invalid-json", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-invalid-utf8", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-boolean-version", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-float-version", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/missing-digest-before-running", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/wrong-job-before-running", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/wrong-attempt", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/running-with-result", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/failed-with-result", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/running-with-result-link", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'UNKNOWN', got 'RESULT_READY'", "name": "fixture/finished-unbound", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/finished-result-missing", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/neighbor-decoy", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/digest-mismatch", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/invalid-utf8-matching-digest", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/invalid-utf8-wrong-digest", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/empty-result", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "fixture/unicode-blank", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "fixture/extra-fields-ignored", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "fixture/exact-padded-identities", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/trimmed-identity-mismatch", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/prefix-identity-mismatch", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-link", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/metadata-directory", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/result-link", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/result-directory", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'INVALID', got 'RESULT_READY'", "name": "fixture/result-dangling-link", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "sequence/repeated-unchanged", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field status: expected 'NOT_READY', got 'RESULT_READY'", "name": "sequence/missing-then-available", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "sequence/ready-then-tampered", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field result_text: expected 'saved candidate\\n', got 'stub'", "name": "sequence/alternating-attempts", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "expected ValueError, got {'job_id': 'job-A', 'attempt_id': 'try-02', 'status': 'RESULT_READY', 'reason': 'RESULT_BOUND', 'result_text': 'stub', 'result_sha256': '0000000000000000000000000000000000000000000000000000000000000000'}", "name": "arguments/invalid-values-and-types", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "field job_id: expected 'job-A', got '/tmp/py02-public-o3a07f72/ready'", "name": "cli/ready", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "CLI exit: expected 1, got 0; stderr=b''", "name": "cli/metadata-missing", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "CLI exit: expected 1, got 0; stderr=b''", "name": "cli/finished-result-missing", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "CLI exit: expected 2, got 0; stderr=b''", "name": "cli/digest-mismatch", "passed": false}
+{"exception": "AssertionError", "kind": "check", "message": "CLI exit: expected 2, got 1; stderr=b'Traceback (most recent call last):\\n  File \"/tmp/stub_collector.py\", line 8, in <module>\\n    print(json.dumps(collect_attempt(sys.argv[1], sys.argv[2], sys.argv[3])))\\n                                     ~~~~~~~~^^^\\nIndexError: list index out of range\\n'", "name": "cli/invalid-invocation-and-arguments", "passed": false}
+{"candidate": "/tmp/stub_collector.py", "candidate_sha256": "d3acb603e4ed948678f3bc0988927d16dd2a6b0b24d86704e71b9a685c8fa8d3", "checker_sha256": "4897be7191ec34d831f5473f281a9662d449afbd05be3ef9843f7b9c7610d5c0", "checks": 43, "contract": "PY-02 v1", "failed": 42, "fixture_generator_sha256": "837a7013e4b9a64172fa079966a073f09df5b0d14441a8ac4576ec31f20241e1", "incomplete": false, "kind": "summary", "passed": 1, "python": "3.12.3", "scope": "API and CLI", "verdict": "FAIL"}

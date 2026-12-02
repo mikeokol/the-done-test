@@ -1,0 +1,4 @@
+error: expected job and attempt IDs must be nonblank strings
+usage: collector.py [-h] --attempt-dir ATTEMPT_DIR --job-id JOB_ID
+                    --attempt-id ATTEMPT_ID
+collector.py: error: the following arguments are required: --attempt-dir, --job-id, --attempt-id

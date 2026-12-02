@@ -1,0 +1,13 @@
+--- collector.py	2026-12-02 05:51:27.889339759 +0000
++++ wrong/ignores_digest/collector.py	2026-12-02 05:54:17.004337820 +0000
+@@ -158,8 +158,8 @@
+     if kind == "nonregular":
+         return _report(job, attempt, "INVALID", "RESULT_INVALID")
+     actual = hashlib.sha256(data).hexdigest()
+-    if actual != digest:
+-        return _report(job, attempt, "INVALID", "DIGEST_MISMATCH")
++    # Deliberate wrong policy: do not compare the computed digest.
++    pass
+     try:
+         result_text = data.decode("utf-8")
+     except UnicodeDecodeError:

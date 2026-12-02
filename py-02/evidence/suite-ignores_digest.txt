@@ -1,0 +1,107 @@
+..........................FF.F.F...................F..........F.
+======================================================================
+FAIL: test_changed_bytes_detected_after_ready (test_collector.TestIntegrityAndEncoding.test_changed_bytes_detected_after_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 281, in test_changed_bytes_detected_after_ready
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]3c5'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '9133f0ad7c42417247a9f39d51c911cd73db7078c36accc36d1e009d616493c5',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_digest_mismatch (test_collector.TestIntegrityAndEncoding.test_digest_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 265, in test_digest_mismatch
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]3c5'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '9133f0ad7c42417247a9f39d51c911cd73db7078c36accc36d1e009d616493c5',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_invalid_utf8_wrong_digest (test_collector.TestIntegrityAndEncoding.test_invalid_utf8_wrong_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 275, in test_invalid_utf8_wrong_digest
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[66 chars]n': 'RESULT_INVALID', 'result_text': None, 're[14 chars]None} != {'job[66 chars]n': 'DIGEST_MISMATCH', 'result_text': None, 'r[15 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_INVALID',
++  'reason': 'DIGEST_MISMATCH',
+   'result_sha256': None,
+   'result_text': None,
+   'status': 'INVALID'}
+
+======================================================================
+FAIL: test_cli_invalid_exit_2 (test_collector.TestInterface.test_cli_invalid_exit_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 475, in test_cli_invalid_exit_2
+    self.assertEqual(done.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_digest_beats_decode (test_collector.TestPrecedenceAndCombinations.test_digest_beats_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 350, in test_digest_beats_decode
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[66 chars]n': 'RESULT_INVALID', 'result_text': None, 're[14 chars]None} != {'job[66 chars]n': 'DIGEST_MISMATCH', 'result_text': None, 'r[15 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_INVALID',
++  'reason': 'DIGEST_MISMATCH',
+   'result_sha256': None,
+   'result_text': None,
+   'status': 'INVALID'}
+
+======================================================================
+FAIL: test_ready_then_tampered (test_collector.TestRecoveryAndIsolation.test_ready_then_tampered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 374, in test_ready_then_tampered
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]3c5'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '9133f0ad7c42417247a9f39d51c911cd73db7078c36accc36d1e009d616493c5',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.400s
+
+FAILED (failures=6)

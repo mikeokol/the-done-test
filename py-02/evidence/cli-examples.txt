@@ -1,0 +1,21 @@
+$ python3 -B collector.py --attempt-dir /tmp/py02-cli-fixtures/ready --job-id job-A --attempt-id try-02
+{"job_id": "job-A", "attempt_id": "try-02", "status": "RESULT_READY", "reason": "RESULT_BOUND", "result_text": "saved candidate\n", "result_sha256": "006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd"}
+exit=0
+
+$ python3 -B collector.py --attempt-dir /tmp/py02-cli-fixtures/metadata-missing --job-id job-A --attempt-id try-02
+{"job_id": "job-A", "attempt_id": "try-02", "status": "UNKNOWN", "reason": "METADATA_MISSING", "result_text": null, "result_sha256": null}
+exit=1
+
+$ python3 -B collector.py --attempt-dir /tmp/py02-cli-fixtures/finished-result-missing --job-id job-A --attempt-id try-02
+{"job_id": "job-A", "attempt_id": "try-02", "status": "NOT_READY", "reason": "RESULT_MISSING", "result_text": null, "result_sha256": null}
+exit=1
+
+$ python3 -B collector.py --attempt-dir /tmp/py02-cli-fixtures/digest-mismatch --job-id job-A --attempt-id try-02
+{"job_id": "job-A", "attempt_id": "try-02", "status": "INVALID", "reason": "DIGEST_MISMATCH", "result_text": null, "result_sha256": null}
+exit=2
+
+$ python3 -B collector.py --attempt-dir /tmp/py02-cli-fixtures/ready --job-id ' ' --attempt-id try-02
+exit=2
+
+$ python3 -B collector.py (no arguments)
+exit=2

@@ -1,0 +1,42 @@
+--- collector.py	2026-12-02 05:51:27.889339759 +0000
++++ wrong/finished_means_ready/collector.py	2026-12-02 05:54:17.073337820 +0000
+@@ -146,28 +146,21 @@
+         return _report(job, attempt, "NOT_READY", "RUNNER_RUNNING")
+     if state == "failed":
+         return _report(job, attempt, "NOT_READY", "RUNNER_FAILED")
+-    # state == "finished" from here on.
++    # Deliberate wrong policy: recorded finished is enough for readiness.
++    # Rows 6-12 of the decision table are skipped; a result is invented
++    # when the file is missing.
+     digest = record["result_sha256"]
+-    if digest is None:
+-        return _report(job, attempt, "UNKNOWN", "RESULT_UNBOUND")
+-
+     result_path = root / "result.txt"
+     kind, data = _read_regular(result_path)
+-    if kind == "absent":
+-        return _report(job, attempt, "NOT_READY", "RESULT_MISSING")
+-    if kind == "nonregular":
+-        return _report(job, attempt, "INVALID", "RESULT_INVALID")
+-    actual = hashlib.sha256(data).hexdigest()
+-    if actual != digest:
+-        return _report(job, attempt, "INVALID", "DIGEST_MISMATCH")
+-    try:
+-        result_text = data.decode("utf-8")
+-    except UnicodeDecodeError:
+-        return _report(job, attempt, "INVALID", "RESULT_INVALID")
+-    if result_text.strip() == "":
+-        return _report(job, attempt, "NOT_READY", "RESULT_EMPTY")
++    if kind == "ok":
++        try:
++            result_text = data.decode("utf-8")
++        except UnicodeDecodeError:
++            result_text = "invented candidate"
++    else:
++        result_text = "invented candidate"
+     return _report(job, attempt, "RESULT_READY", "RESULT_BOUND",
+-                   result_text, actual)
++                   result_text, digest if digest is not None else "0" * 64)
+ 
+ 
+ def collect_attempt(attempt_dir, expected_job_id, expected_attempt_id):

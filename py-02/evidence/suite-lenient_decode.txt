@@ -1,0 +1,61 @@
+............................F.........................F.........
+======================================================================
+FAIL: test_invalid_utf8_matching_digest (test_collector.TestIntegrityAndEncoding.test_invalid_utf8_matching_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 270, in test_invalid_utf8_matching_digest
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [99 chars]b89'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': 'a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89',
++  'result_sha256': None,
+-  'result_text': '�',
+?                 ^^^
+
++  'result_text': None,
+?                 ^^^^
+
+-  'status': 'RESULT_READY'}
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_nearby_legitimate_decode_failure (test_collector.TestPrecedenceAndCombinations.test_nearby_legitimate_decode_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 355, in test_nearby_legitimate_decode_failure
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [99 chars]b89'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': 'a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89',
++  'result_sha256': None,
+-  'result_text': '�',
+?                 ^^^
+
++  'result_text': None,
+?                 ^^^^
+
+-  'status': 'RESULT_READY'}
++  'status': 'INVALID'}
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.377s
+
+FAILED (failures=2)

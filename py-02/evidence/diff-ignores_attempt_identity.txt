@@ -1,0 +1,13 @@
+--- collector.py	2026-12-02 05:51:27.889339759 +0000
++++ wrong/ignores_attempt_identity/collector.py	2026-12-02 05:54:17.038337820 +0000
+@@ -138,7 +138,9 @@
+         return _report(job, attempt, "INVALID", "METADATA_INVALID")
+     if not _valid_metadata(record):
+         return _report(job, attempt, "INVALID", "METADATA_INVALID")
+-    if record["job_id"] != job or record["attempt_id"] != attempt:
++    # Deliberate wrong policy: checking the job ID is enough; the attempt
++    # ID is not compared.
++    if record["job_id"] != job:
+         return _report(job, attempt, "INVALID", "IDENTITY_MISMATCH")
+ 
+     state = record["runner_state"]

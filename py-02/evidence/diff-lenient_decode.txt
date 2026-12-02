@@ -1,0 +1,11 @@
+--- collector.py	2026-12-02 05:51:27.889339759 +0000
++++ wrong/lenient_decode/collector.py	2026-12-02 05:54:17.220337818 +0000
+@@ -161,7 +161,7 @@
+     if actual != digest:
+         return _report(job, attempt, "INVALID", "DIGEST_MISMATCH")
+     try:
+-        result_text = data.decode("utf-8")
++        result_text = data.decode("utf-8", errors="replace")
+     except UnicodeDecodeError:
+         return _report(job, attempt, "INVALID", "RESULT_INVALID")
+     if result_text.strip() == "":
