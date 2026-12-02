@@ -1,0 +1,8 @@
+test_userstring_failed_raises (tests.test_type_guard.TestWrapperTypeRunnerState.test_userstring_failed_raises) ... ok
+test_userstring_finished_raises (tests.test_type_guard.TestWrapperTypeRunnerState.test_userstring_finished_raises) ... ok
+test_userstring_running_raises (tests.test_type_guard.TestWrapperTypeRunnerState.test_userstring_running_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

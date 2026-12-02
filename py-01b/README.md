@@ -13,11 +13,14 @@ including branches the old code already got right.
 
 The old code compared the two references with plain equality, so when
 both were missing it compared None == None and called that a binding,
-returning RESULT_READY for no result at all. The regression test
-`tests/test_regression.py` (TestMissingReferenceBinding) catches exactly
-that case — it failed 5/6 against the old code before this repair — and
-the repaired code returns UNKNOWN whenever either reference is missing
-or blank.
+returning RESULT_READY for candidate text with no established binding.
+The regression test `tests/test_regression.py`
+(TestMissingReferenceBinding) catches exactly that case — it failed 5/6
+against the old code before this repair — and, for a finished attempt
+with nonblank candidate text, a missing or blank reference returns
+UNKNOWN. (Other rows take precedence: blank text returns NOT_READY,
+a running or failed state returns NOT_READY, and a None state returns
+UNKNOWN regardless of the references.)
 
 ## What RESULT_READY means now (limited claim)
 
@@ -49,6 +52,41 @@ Run 2026-12-01, fresh processes, Python 3.12.3
   their expected values); all three original mutants still REJECTED.
   Raw output: `evidence/original-harness.txt`, exit 0.
 
+## Revision after ALAB-128 (GPT grade: Fail, one type guard remains)
+
+GPT graded commit 0079376b and reproduced everything (35/35, 471 fresh
+checks pass) but found one defect: the runner-state guard checked only
+membership, and Python membership uses equality — so
+`collections.UserString("finished")` compared equal to `"finished"`
+without being a `str` and returned RESULT_READY instead of raising
+ValueError. The repair adds explicit type validation of `runner_state`
+before the value check, the same `isinstance` pattern the function
+already uses for the other three fields. No other contract row changed.
+
+Run 2026-12-01, fresh processes, Python 3.12.3:
+
+- Regression first: the new `tests/test_type_guard.py` (3 tests, one
+  per wrapper value) run against commit 0079376b — 3 failures, exit 1.
+  Raw output: `evidence/wrapper-type-failing.txt`.
+- Final, after the repair: full suite — 38/38 tests pass (the original
+  35 preserved plus the 3 new type-guard tests). Raw output:
+  `evidence/final-revision.txt`, exit 0. The new regression alone
+  passes 3/3: `evidence/wrapper-type-passing.txt`.
+- Mutation: the same 38-test suite run against the deliberately wrong
+  implementation (RESULT_READY for `running`/`failed`, no type guard) —
+  REJECTED with 5 failures. Raw output:
+  `evidence/mutation-revision.txt`, exit 1.
+- Original four-case harness: `python3 test_classify_attempt.py` —
+  real classifier 4/4 PASS; all three original mutants still REJECTED.
+  Raw output: `evidence/original-harness-revision.txt`, exit 0.
+- Documentation: the two statements GPT named are corrected in this
+  README and in the `classify_attempt.py` docstring — the old example
+  had candidate text but no established binding (not "no result at
+  all"), and a missing or blank reference returns UNKNOWN only for a
+  finished attempt with nonblank candidate text.
+
+Submitted for GPT-RESEARCH to check on the artifact and its raw output.
+
 ## Tests (what each group guards)
 
 - `tests/test_regression.py` (6 tests): the two demonstrated defects —
@@ -67,6 +105,10 @@ Run 2026-12-01, fresh processes, Python 3.12.3
   - Row precedence (blank text beats missing refs; missing refs beat
     ref inequality) — catches an implementation that checks rows in
     the wrong order.
+- `tests/test_type_guard.py` (3 tests, ALAB-128 revision): a
+  `collections.UserString` wrapper for "finished" / "running" /
+  "failed" must raise ValueError — catches a guard that checks only
+  membership (equality) instead of type.
 
 ## Where it lives
 

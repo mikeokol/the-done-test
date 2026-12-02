@@ -9,10 +9,11 @@ result, and treating any text as a result.
 
 The PY-01 defect, in two sentences: the old code compared the two
 references with plain equality, so when both were missing it compared
-None == None and called that a binding, returning RESULT_READY for no
-result at all; the regression test tests/test_regression.py catches exactly
-that case (and the whitespace-only-text case) and failed 5/6 against the
-old code before this repair.
+None == None and called that a binding, returning RESULT_READY for
+candidate text with no established binding; the regression test
+tests/test_regression.py catches exactly that case (and the
+whitespace-only-text case) and failed 5/6 against the old code before
+this repair.
 
 RESULT_READY is a deliberately narrow claim: a nonblank candidate text is
 associated with the supplied identifier under this snapshot. It does NOT
@@ -24,7 +25,10 @@ supplied.
 Contract (frozen in ALAB-110 / PY-01B):
   1. Validate all input fields first; raise ValueError on bad input.
      - attempt must be a dict.
-     - runner_state must be None, "running", "failed", or "finished".
+     - runner_state must be None or a str equal to "running", "failed",
+       or "finished". A value that merely compares equal to a permitted
+       string without being a str (e.g. collections.UserString) is
+       rejected, exactly as the other fields reject non-str values.
      - result_text, result_ref, attempt_ref must each be a str or None.
      - An omitted key counts as None; extra keys are ignored.
      - No value is silently coerced; validation precedes any branch.
@@ -68,6 +72,10 @@ def classify_attempt(attempt):
     result_ref = attempt.get("result_ref")
     attempt_ref = attempt.get("attempt_ref")
 
+    if runner_state is not None and not isinstance(runner_state, str):
+        raise ValueError(
+            "runner_state must be None or a string"
+        )
     if runner_state not in (None, "running", "failed", "finished"):
         raise ValueError(
             "runner_state must be None, 'running', 'failed', or 'finished'"

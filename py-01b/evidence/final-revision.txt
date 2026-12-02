@@ -1,0 +1,43 @@
+test_arbitrary_nonblank_text_is_eligible (test_contract.TestDecisionTable.test_arbitrary_nonblank_text_is_eligible) ... ok
+test_extra_keys_ignored (test_contract.TestDecisionTable.test_extra_keys_ignored) ... ok
+test_omitted_keys_count_as_none (test_contract.TestDecisionTable.test_omitted_keys_count_as_none) ... ok
+test_row1_state_none_is_unknown (test_contract.TestDecisionTable.test_row1_state_none_is_unknown) ... ok
+test_row1_state_none_unknown_even_with_text_and_refs (test_contract.TestDecisionTable.test_row1_state_none_unknown_even_with_text_and_refs) ... ok
+test_row2_failed_is_not_ready (test_contract.TestDecisionTable.test_row2_failed_is_not_ready) ... ok
+test_row2_running_is_not_ready (test_contract.TestDecisionTable.test_row2_running_is_not_ready) ... ok
+test_row3_finished_text_empty_is_not_ready (test_contract.TestDecisionTable.test_row3_finished_text_empty_is_not_ready) ... ok
+test_row3_finished_text_none_is_not_ready (test_contract.TestDecisionTable.test_row3_finished_text_none_is_not_ready) ... ok
+test_row3_finished_text_whitespace_is_not_ready (test_contract.TestDecisionTable.test_row3_finished_text_whitespace_is_not_ready) ... ok
+test_row4_finished_text_nonblank_attempt_ref_missing (test_contract.TestDecisionTable.test_row4_finished_text_nonblank_attempt_ref_missing) ... ok
+test_row4_finished_text_nonblank_ref_blank_string (test_contract.TestDecisionTable.test_row4_finished_text_nonblank_ref_blank_string) ... ok
+test_row4_finished_text_nonblank_result_ref_missing (test_contract.TestDecisionTable.test_row4_finished_text_nonblank_result_ref_missing) ... ok
+test_row5_finished_refs_unequal_is_not_ready (test_contract.TestDecisionTable.test_row5_finished_refs_unequal_is_not_ready) ... ok
+test_row6_finished_matching_refs_is_ready (test_contract.TestDecisionTable.test_row6_finished_matching_refs_is_ready) ... ok
+test_row6_refs_differ_only_by_case (test_contract.TestDecisionTable.test_row6_refs_differ_only_by_case) ... ok
+test_row6_refs_differ_only_by_trailing_space (test_contract.TestDecisionTable.test_row6_refs_differ_only_by_trailing_space) ... ok
+test_attempt_not_a_dict (test_contract.TestValidationFirst.test_attempt_not_a_dict) ... ok
+test_bad_runner_state (test_contract.TestValidationFirst.test_bad_runner_state) ... ok
+test_non_string_attempt_ref (test_contract.TestValidationFirst.test_non_string_attempt_ref) ... ok
+test_non_string_result_ref (test_contract.TestValidationFirst.test_non_string_result_ref) ... ok
+test_non_string_result_text (test_contract.TestValidationFirst.test_non_string_result_text) ... ok
+test_true_is_not_a_valid_ref (test_contract.TestValidationFirst.test_true_is_not_a_valid_ref) ... ok
+test_validation_before_branch_failed_state_with_bad_text (test_contract.TestValidationFirst.test_validation_before_branch_failed_state_with_bad_text) ... ok
+test_validation_before_branch_none_state_with_bad_ref (test_contract.TestValidationFirst.test_validation_before_branch_none_state_with_bad_ref) ... ok
+test_validation_before_branch_running_state_with_bad_ref (test_contract.TestValidationFirst.test_validation_before_branch_running_state_with_bad_ref) ... ok
+test_both_refs_empty_string (test_regression.TestMissingReferenceBinding.test_both_refs_empty_string) ... ok
+test_both_refs_explicit_none (test_regression.TestMissingReferenceBinding.test_both_refs_explicit_none) ... ok
+test_both_refs_omitted (test_regression.TestMissingReferenceBinding.test_both_refs_omitted) ... ok
+test_one_ref_missing (test_regression.TestMissingReferenceBinding.test_one_ref_missing) ... ok
+test_spaces_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_spaces_only_text_matching_refs) ... ok
+test_whitespace_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_whitespace_only_text_matching_refs) ... ok
+test_leading_whitespace_refs_compared_exactly (test_risks.TestRemainingRisks.test_leading_whitespace_refs_compared_exactly) ... ok
+test_purity_and_determinism_over_matrix (test_risks.TestRemainingRisks.test_purity_and_determinism_over_matrix) ... ok
+test_row_precedence (test_risks.TestRemainingRisks.test_row_precedence) ... ok
+test_userstring_failed_raises (test_type_guard.TestWrapperTypeRunnerState.test_userstring_failed_raises) ... ok
+test_userstring_finished_raises (test_type_guard.TestWrapperTypeRunnerState.test_userstring_finished_raises) ... ok
+test_userstring_running_raises (test_type_guard.TestWrapperTypeRunnerState.test_userstring_running_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.005s
+
+OK
