@@ -6,6 +6,6 @@ test_own_run_refused_at_every_depth (test_chain.CorrectionChainRule.test_own_run
 test_third_writer_on_run_under_corrections_allowed (test_chain.CorrectionChainRule.test_third_writer_on_run_under_corrections_allowed) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.234s
+Ran 6 tests in 0.247s
 
 OK
