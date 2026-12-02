@@ -1,0 +1,11 @@
+test_other_writers_run_allowed (test_chain.CorrectionChainRule.test_other_writers_run_allowed) ... ok
+test_other_writers_run_under_corrections_allowed (test_chain.CorrectionChainRule.test_other_writers_run_under_corrections_allowed) ... ok
+test_own_proposal_allowed (test_chain.CorrectionChainRule.test_own_proposal_allowed) ... ok
+test_own_proposal_under_corrections_allowed (test_chain.CorrectionChainRule.test_own_proposal_under_corrections_allowed) ... ok
+test_own_run_refused_at_every_depth (test_chain.CorrectionChainRule.test_own_run_refused_at_every_depth) ... ok
+test_third_writer_on_run_under_corrections_allowed (test_chain.CorrectionChainRule.test_third_writer_on_run_under_corrections_allowed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.229s
+
+OK

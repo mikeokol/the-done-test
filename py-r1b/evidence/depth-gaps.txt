@@ -1,0 +1,16 @@
+test_deep_chain_refused (test_chain_gaps.CorrectionChainGaps.test_deep_chain_refused) ... FAIL
+test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) ... ok
+test_two_targets_refused_in_both_orders (test_chain_gaps.CorrectionChainGaps.test_two_targets_refused_in_both_orders) ... ok
+
+======================================================================
+FAIL: test_deep_chain_refused (test_chain_gaps.CorrectionChainGaps.test_deep_chain_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 111, in test_deep_chain_refused
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.253s
+
+FAILED (failures=1)

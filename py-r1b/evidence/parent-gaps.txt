@@ -1,0 +1,71 @@
+test_deep_chain_refused (test_chain_gaps.CorrectionChainGaps.test_deep_chain_refused) ... ok
+test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) ... 
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=0) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=1) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=2) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=3) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=4) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=5) ... FAIL
+  test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=6) ... FAIL
+test_two_targets_refused_in_both_orders (test_chain_gaps.CorrectionChainGaps.test_two_targets_refused_in_both_orders) ... ok
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=3)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=4)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=5)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+======================================================================
+FAIL: test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) (depth=6)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-r1b/test_chain_gaps.py", line 105, in test_run_with_parent_refused_at_every_depth
+    self.assertEqual(self.disposition_status(WRITER, [target]), 403)
+AssertionError: 201 != 403
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.225s
+
+FAILED (failures=7)
