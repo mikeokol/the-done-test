@@ -187,21 +187,15 @@ class Store:
                 if not parent_rows:
                     raise Rejected(400, "disposition must name at least one record")
                 for row in parent_rows:
-                    # The rule is about the root of the chain, at any depth:
-                    # walk the corrections above the named record to the
-                    # record they ultimately correct, and refuse when that
-                    # root is the writer's own RUN.
-                    node = row
-                    seen = set()
-                    while node is not None and node["kind"] == "CORRECTION" and node["record_id"] not in seen:
-                        seen.add(node["record_id"])
-                        ups = json.loads(node["parents_json"])
-                        if len(ups) != 1:
-                            node = None
-                            break
-                        node = db.execute("SELECT * FROM records WHERE record_id=?", (ups[0],)).fetchone()
-                    if node is not None and node["kind"] == "RUN" and node["actor_id"] == actor:
+                    if row["actor_id"] != actor:
+                        continue
+                    if row["kind"] == "RUN":
                         raise Rejected(403, "a writer cannot disposition its own run")
+                    if row["kind"] == "CORRECTION":
+                        for target_id in json.loads(row["parents_json"]):
+                            target = db.execute("SELECT * FROM records WHERE record_id=?", (target_id,)).fetchone()
+                            if target is not None and target["actor_id"] == actor and target["kind"] == "RUN":
+                                raise Rejected(403, "a writer cannot disposition its own correction of its own run")
             record_id = "rec_" + uuid.uuid4().hex
             now = datetime.now(timezone.utc).isoformat()
             db.execute("""INSERT INTO records
