@@ -1,0 +1,16 @@
+RUN 2026-12-02T08:32:50Z python3 solve.py
+Traceback (most recent call last):
+  File "/home/hatch/workspace/agent-study/crypto-break-attempt-2026-12-02/solve.py", line 203, in <module>
+    main()
+  File "/home/hatch/workspace/agent-study/crypto-break-attempt-2026-12-02/solve.py", line 184, in main
+    r = fn(sec[name])
+        ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/agent-study/crypto-break-attempt-2026-12-02/solve.py", line 52, in stage_a
+    target = sec["target"]
+             ~~~^^^^^^^^^^
+KeyError: 'target'
+
+real	0m0.069s
+user	0m0.044s
+sys	0m0.012s
+exit=1
