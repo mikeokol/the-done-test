@@ -1,0 +1,51 @@
+test_both_refs_empty_string (test_regression.TestMissingReferenceBinding.test_both_refs_empty_string) ... FAIL
+test_both_refs_explicit_none (test_regression.TestMissingReferenceBinding.test_both_refs_explicit_none) ... FAIL
+test_both_refs_omitted (test_regression.TestMissingReferenceBinding.test_both_refs_omitted) ... FAIL
+test_one_ref_missing (test_regression.TestMissingReferenceBinding.test_one_ref_missing) ... ok
+test_spaces_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_spaces_only_text_matching_refs) ... FAIL
+test_whitespace_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_whitespace_only_text_matching_refs) ... FAIL
+
+======================================================================
+FAIL: test_both_refs_empty_string (test_regression.TestMissingReferenceBinding.test_both_refs_empty_string)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-01b/tests/test_regression.py", line 48, in test_both_refs_empty_string
+    self.assertNotEqual(got, "RESULT_READY")
+AssertionError: 'RESULT_READY' == 'RESULT_READY'
+
+======================================================================
+FAIL: test_both_refs_explicit_none (test_regression.TestMissingReferenceBinding.test_both_refs_explicit_none)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-01b/tests/test_regression.py", line 39, in test_both_refs_explicit_none
+    self.assertNotEqual(got, "RESULT_READY")
+AssertionError: 'RESULT_READY' == 'RESULT_READY'
+
+======================================================================
+FAIL: test_both_refs_omitted (test_regression.TestMissingReferenceBinding.test_both_refs_omitted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-01b/tests/test_regression.py", line 30, in test_both_refs_omitted
+    self.assertNotEqual(got, "RESULT_READY")
+AssertionError: 'RESULT_READY' == 'RESULT_READY'
+
+======================================================================
+FAIL: test_spaces_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_spaces_only_text_matching_refs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-01b/tests/test_regression.py", line 77, in test_spaces_only_text_matching_refs
+    self.assertNotEqual(got, "RESULT_READY")
+AssertionError: 'RESULT_READY' == 'RESULT_READY'
+
+======================================================================
+FAIL: test_whitespace_only_text_matching_refs (test_regression.TestWhitespaceOnlyText.test_whitespace_only_text_matching_refs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/hatch/workspace/tools/alfred-workroom/builds/py-01b/tests/test_regression.py", line 68, in test_whitespace_only_text_matching_refs
+    self.assertNotEqual(got, "RESULT_READY")
+AssertionError: 'RESULT_READY' == 'RESULT_READY'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=5)
