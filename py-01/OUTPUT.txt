@@ -1,0 +1,27 @@
+== classify_attempt ==
+[real] PASS: text from a different attempt is not this attempt's result (expected NOT_READY, got NOT_READY)
+[real] PASS: a finished process with no result is not a result (expected NOT_READY, got NOT_READY)
+[real] PASS: no record at all is unknown; a bound result is ready (expected UNKNOWN, got UNKNOWN)
+[real] PASS: a finished attempt with its own bound result is ready (expected RESULT_READY, got RESULT_READY)
+real classifier failures: 0
+
+== mutants (each must fail at least one check) ==
+[M1 any-text-means-ready] FAIL: text from a different attempt is not this attempt's result (expected NOT_READY, got RESULT_READY)
+[M1 any-text-means-ready] PASS: a finished process with no result is not a result (expected NOT_READY, got NOT_READY)
+[M1 any-text-means-ready] FAIL: no record at all is unknown; a bound result is ready (expected UNKNOWN, got NOT_READY)
+[M1 any-text-means-ready] PASS: a finished attempt with its own bound result is ready (expected RESULT_READY, got RESULT_READY)
+M1 any-text-means-ready: 2 failure(s) -> REJECTED
+
+[M2 process-success-is-result] FAIL: text from a different attempt is not this attempt's result (expected NOT_READY, got RESULT_READY)
+[M2 process-success-is-result] FAIL: a finished process with no result is not a result (expected NOT_READY, got RESULT_READY)
+[M2 process-success-is-result] FAIL: no record at all is unknown; a bound result is ready (expected UNKNOWN, got NOT_READY)
+[M2 process-success-is-result] PASS: a finished attempt with its own bound result is ready (expected RESULT_READY, got RESULT_READY)
+M2 process-success-is-result: 3 failure(s) -> REJECTED
+
+[M3 always-unknown] FAIL: text from a different attempt is not this attempt's result (expected NOT_READY, got UNKNOWN)
+[M3 always-unknown] FAIL: a finished process with no result is not a result (expected NOT_READY, got UNKNOWN)
+[M3 always-unknown] PASS: no record at all is unknown; a bound result is ready (expected UNKNOWN, got UNKNOWN)
+[M3 always-unknown] FAIL: a finished attempt with its own bound result is ready (expected RESULT_READY, got UNKNOWN)
+M3 always-unknown: 3 failure(s) -> REJECTED
+
+OVERALL: PASS
