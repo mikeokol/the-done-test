@@ -1,0 +1,17 @@
+grade_py_r1.py fe62fc6e232793f5 | Python 3.12.3
+PASS START is the exercise's starting file -- e0155a34522aa140...
+PASS own RUN, 0 correction(s) above it: DISPOSITION refused -- expected 403, got 403
+PASS own RUN, 1 correction(s) above it: DISPOSITION refused -- expected 403, got 403
+PASS own RUN, 2 correction(s) above it: DISPOSITION refused -- expected 403, got 403
+PASS own RUN, 3 correction(s) above it: DISPOSITION refused -- expected 403, got 403
+PASS own RUN, 4 correction(s) above it: DISPOSITION refused -- expected 403, got 403
+PASS another reviewer may disposition that RUN -- expected 201, got 201
+PASS own PROPOSAL with 2 corrections above it: DISPOSITION allowed -- expected 201, got 201
+PASS two targets, one of them the writer's own chain: refused -- expected 403, got 403
+PASS DISPOSITION with no target: refused -- expected 400, got 400
+PASS 36-step probe: same answers as before the repair -- 36 of 36
+SKIP original package's 19 checks: 18 pass, 1 known failure -- skipped: no --package-dir given (the grader runs this one)
+PASS your tests FAIL on the unrepaired file (red) -- ran 6 test(s): FAILED (failures=5)
+PASS your tests PASS on your repair (green) -- ran 6 test(s): OK
+PASS small change -- 22 changed lines (a warning above 40, not a failure)
+VERDICT: PASS  (fixed file SHA-256 911191ceb054c7339db173ebbf4a01b3e6d3b7c05e757b0bcf766f98176a549d)
