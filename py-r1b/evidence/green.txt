@@ -1,0 +1,14 @@
+test_other_writers_run_allowed (test_chain.CorrectionChainRule.test_other_writers_run_allowed) ... ok
+test_other_writers_run_under_corrections_allowed (test_chain.CorrectionChainRule.test_other_writers_run_under_corrections_allowed) ... ok
+test_own_proposal_allowed (test_chain.CorrectionChainRule.test_own_proposal_allowed) ... ok
+test_own_proposal_under_corrections_allowed (test_chain.CorrectionChainRule.test_own_proposal_under_corrections_allowed) ... ok
+test_own_run_refused_at_every_depth (test_chain.CorrectionChainRule.test_own_run_refused_at_every_depth) ... ok
+test_third_writer_on_run_under_corrections_allowed (test_chain.CorrectionChainRule.test_third_writer_on_run_under_corrections_allowed) ... ok
+test_deep_chain_refused (test_chain_gaps.CorrectionChainGaps.test_deep_chain_refused) ... ok
+test_run_with_parent_refused_at_every_depth (test_chain_gaps.CorrectionChainGaps.test_run_with_parent_refused_at_every_depth) ... ok
+test_two_targets_refused_in_both_orders (test_chain_gaps.CorrectionChainGaps.test_two_targets_refused_in_both_orders) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.570s
+
+OK
