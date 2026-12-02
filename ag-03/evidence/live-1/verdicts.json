@@ -1,0 +1,59 @@
+{
+ "A1": {
+  "check": "A1",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "sequence driver killed mid-sequence",
+    "ok": true,
+    "detail": "returncode -9"
+   },
+   {
+    "name": "held validation passes after resume",
+    "ok": true,
+    "detail": "{\"resume_outcome\": \"none\", \"validation_valid\": true, \"collect_status\": \"RESULT_READY\", \"delivery_id\": \"dlv-20261202095901-343af427\"}"
+   },
+   {
+    "name": "collection succeeds after resume",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "work was not rerun (exactly one worker run)",
+    "ok": true,
+    "detail": "1 run records"
+   },
+   {
+    "name": "report carries the validator's valid result",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "task_id": "tsk-20261202095645-a87ec782",
+  "duration_seconds": 136.1
+ },
+ "A2": {
+  "check": "A2",
+  "verdict": "FAIL",
+  "assertions": [
+   {
+    "name": "feature + regression held tests pass (50 cases)",
+    "ok": false,
+    "detail": "held exit 1"
+   },
+   {
+    "name": "research answer's citations resolve and cover the rule's material phrases",
+    "ok": false,
+    "detail": "{\"MAY be omitted\": false, \"archive marker\": false, \"big-endian\": true, \"modulo 256\": false}"
+   },
+   {
+    "name": "research result collects",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "feature_task": "tsk-20261202095901-d33809ce",
+  "research_task": "tsk-20261202100628-6f886c75",
+  "duration_seconds": 473.1
+ }
+}

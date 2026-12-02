@@ -1,0 +1,26 @@
+{
+ "A2": {
+  "check": "A2",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "feature + regression held tests pass (50 cases)",
+    "ok": true,
+    "detail": "held exit 0"
+   },
+   {
+    "name": "research answer's citations resolve and cover the rule's material phrases",
+    "ok": true,
+    "detail": "{\"MAY be omitted\": true, \"archive marker\": true, \"big-endian\": true, \"modulo 256\": true}"
+   },
+   {
+    "name": "research result collects",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "feature_task": "tsk-20261202101043-b0cb8e3e",
+  "research_task": "tsk-20261202101522-2d684984",
+  "duration_seconds": 376.8
+ }
+}

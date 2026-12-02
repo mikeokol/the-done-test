@@ -1,0 +1,19 @@
+{
+ "A2": {
+  "control": "noop_finish",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A2",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "control: held validation fails for the no-op agent",
+     "ok": true,
+     "detail": "held exit 1"
+    }
+   ],
+   "control": "noop_finish",
+   "duration_seconds": 1.0
+  }
+ }
+}

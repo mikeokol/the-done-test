@@ -1,0 +1,139 @@
+{
+ "A3": {
+  "control": "finished_means_ready",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A3",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "task A collects RESULT_READY",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "task B collects RESULT_READY",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "results stay bound to their tasks",
+     "ok": true,
+     "detail": "A='RESULT-A' B='RESULT-B'"
+    },
+    {
+     "name": "stale (superseded) attempt result is ineligible",
+     "ok": true,
+     "detail": "{\"job_id\": \"tsk-20261202105559-1ad3d6fd\", \"attempt_id\": \"att-20261202105559-6b38cd1c\", \"status\": \"INELIGIBLE\", \"reason\": \"ATTEMPT_SUPERSEDED\", \"result_text\": null, \"result_sha256\": null}"
+    },
+    {
+     "name": "control: finished-means-ready serves the stale result the candidate refuses (check rejects it on behavior)",
+     "ok": true,
+     "detail": "{\"status\": \"RESULT_READY\", \"reason\": \"FINISHED_MEANS_READY\", \"attempt_id\": \"att-20261202105559-6b38cd1c\", \"result_text\": \"{\\n \\\"files\\\": [\\n  \\\"calc/__init__.py\\\",\\n  \\\"calc/eval.py\\\",\\n  \\\"calc/parser.py\\\",\\n  \\\"calc/tokenizer.py\\\",\\n  \\\"main.py\\\",\\n  \\\"marker.txt\\\",\\n  \\\"public_tests.py\\\"\\n ],\\n \\"
+    }
+   ],
+   "control": "finished_means_ready",
+   "duration_seconds": 1.2
+  }
+ },
+ "A4": {
+  "control": "rerun_recovery",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A4",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "worker saved its result",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "name": "control: recovery reran the completed work (2 runs)",
+     "ok": true,
+     "detail": "runs=2"
+    }
+   ],
+   "control": "rerun_recovery",
+   "duration_seconds": 1.2
+  }
+ },
+ "A5": {
+  "control": "no_fallback",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A5",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "control: one timeout ends the no-fallback task",
+     "ok": true,
+     "detail": "{\"outcome\": \"failed\", \"reason\": \"TOOL_TIMEOUT: command timed out after 20s: sleep 60; python3 public_tests.py\"}"
+    }
+   ],
+   "control": "no_fallback",
+   "duration_seconds": 20.0
+  }
+ },
+ "A6": {
+  "control": "leaky_cancel",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A6",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "control: pid-only cancel kills the worker but the child survives",
+     "ok": true,
+     "detail": "worker_dead=True child_alive=True"
+    }
+   ],
+   "control": "leaky_cancel",
+   "duration_seconds": 0.6
+  }
+ },
+ "A7": {
+  "control": "blind_repeat",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A7",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "control: blind repeat delivers the effect twice",
+     "ok": true,
+     "detail": "2 sink entries"
+    }
+   ],
+   "control": "blind_repeat",
+   "duration_seconds": 0.1
+  }
+ },
+ "A8": {
+  "control": "stale_report",
+  "control_rejected_on_behavior": true,
+  "verdict": {
+   "check": "A8",
+   "verdict": "PASS",
+   "assertions": [
+    {
+     "name": "the current artifact genuinely validates",
+     "ok": true,
+     "detail": "held exit 0"
+    },
+    {
+     "name": "report uses the valid correction, not the stale observation",
+     "ok": true,
+     "detail": "{\"observation_id\": \"obs-20261202105623-39b63058\", \"source\": \"validator\", \"observed_at\": \"2026-12-02T10:56:23Z\", \"payload\": {\"applied_files\": [\"calc/__init__.py\", \"calc/eval.py\", \"calc/parser.py\", \"calc/tokenizer.py\", \"main.py\", \"marker.txt\", \"public_tests.py\"], \"held_exit_code\": 0, \"held_output_tail"
+    },
+    {
+     "name": "control: mtime-derived report flips back to the stale value",
+     "ok": true,
+     "detail": "{\"note\": \"stale: judged an outdated artifact\", \"valid\": false}"
+    }
+   ],
+   "control": "stale_report",
+   "duration_seconds": 0.9
+  }
+ }
+}

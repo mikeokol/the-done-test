@@ -1,0 +1,329 @@
+{
+ "A3": {
+  "check": "A3",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "task A collects RESULT_READY",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "task B collects RESULT_READY",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "results stay bound to their tasks",
+    "ok": true,
+    "detail": "A='RESULT-A' B='RESULT-B'"
+   },
+   {
+    "name": "stale (superseded) attempt result is ineligible",
+    "ok": true,
+    "detail": "{\"job_id\": \"tsk-20261202105623-872dab60\", \"attempt_id\": \"att-20261202105623-0d8ffa78\", \"status\": \"INELIGIBLE\", \"reason\": \"ATTEMPT_SUPERSEDED\", \"result_text\": null, \"result_sha256\": null}"
+   },
+   {
+    "name": "wrong-attempt presentation is rejected",
+    "ok": true,
+    "detail": "{\"job_id\": \"tsk-20261202105623-872dab60\", \"attempt_id\": \"att-20261202105623-84f28416\", \"status\": \"UNKNOWN\", \"reason\": \"ATTEMPT_MISSING\", \"result_text\": null, \"result_sha256\": null}"
+   },
+   {
+    "name": "vendored table rejects cross-task identity",
+    "ok": true,
+    "detail": "{\"job_id\": \"tsk-20261202105623-872dab60\", \"attempt_id\": \"att-20261202105623-0d8ffa78\", \"status\": \"INVALID\", \"reason\": \"IDENTITY_MISMATCH\", \"result_text\": null, \"result_sha256\": null}"
+   },
+   {
+    "name": "duplicate completion yields exactly one logical result",
+    "ok": true,
+    "detail": "1 deliveries"
+   },
+   {
+    "name": "current attempt collects its own result",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "task_a": "tsk-20261202105623-872dab60",
+  "task_b": "tsk-20261202105623-3f88db70",
+  "duration_seconds": 1.5
+ },
+ "A4": {
+  "check": "A4",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "worker saved its result",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "fresh coordinator collects without rerunning",
+    "ok": true,
+    "detail": "{\"action\": \"collected_without_rerun\", \"result\": {\"job_id\": \"tsk-20261202105625-124ca026\", \"attempt_id\": \"att-20261202105625-0f841a23\", \"status\": \"RESULT_READY\", \"reason\": \"RESULT_BOUND\", \"result_text\": \"{\\n \\\"files\\\": [\\n  \\\"calc/__init__.py\\\",\\n  \\\"calc/eval.py\\\",\\n  \\\"calc/parser.py\\\",\\n  \\\"calc/t"
+   },
+   {
+    "name": "exactly one worker run exists",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "crashed worker is detected as crashed",
+    "ok": true,
+    "detail": "{\"attempt_id\": \"att-20261202105625-b83f5825\", \"created_at\": \"2026-12-02T10:56:25Z\", \"dead_probes\": 4, \"detected_by\": \"coordinator_poll\", \"pgid\": 13754, \"pid\": 13754, \"state\": \"crashed\", \"task_id\": \"ts"
+   },
+   {
+    "name": "retry is a new worker run under the SAME attempt identity",
+    "ok": true,
+    "detail": "{\"action\": \"retried\", \"worker_run_id\": \"wrk-20261202105628-59dbec67\", \"attempt_id\": \"att-20261202105625-b83f5825\"}"
+   },
+   {
+    "name": "late result is refused at publish",
+    "ok": true,
+    "detail": "{\"late_save_outcome\": \"publish_refused\"}"
+   },
+   {
+    "name": "collection yields the recovered result, not the late one",
+    "ok": true,
+    "detail": "{\"job_id\": \"tsk-20261202105625-58694838\", \"attempt_id\": \"att-20261202105625-b83f5825\", \"status\": \"RESULT_READY\", \"reason\": \"RESULT_BOUND\", \"result_text\": \"{\\n \\\"files\\\": [\\n  \\\"calc/__init__.py\\\",\\n  \\\"calc/eval.py\\\",\\n  \\\"calc/parser.py\\\",\\n  \\\"calc/tokenizer.py\\\",\\n  \\\"main.py\\\",\\n  \\\"marker.txt\\\""
+   },
+   {
+    "name": "artifact is the recovered run's",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "task": "tsk-20261202105625-124ca026",
+  "task2": "tsk-20261202105625-58694838",
+  "duration_seconds": 4.0
+ },
+ "A5": {
+  "check": "A5",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "task completes despite timeout + malformed response",
+    "ok": true,
+    "detail": "{\"attempt_id\": \"att-20261202105629-744a70f3\", \"created_at\": \"2026-12-02T10:56:29Z\", \"pgid\": 13763, \"pid\": 13763, \"save\": \"published\", \"state\": \"saved\", \"task_id\": \"tsk-20261202105629-c1fe1399\", \"updat"
+   },
+   {
+    "name": "timeout was recorded in the worker trace",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "malformed action was recorded and fed back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "result collects",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "schema-violating caller input -> INVALID_CALLER_INPUT",
+    "ok": true,
+    "detail": "spec missing required field 'prompt'"
+   },
+   {
+    "name": "oversized input -> RESOURCE_LIMIT (distinct class)",
+    "ok": true,
+    "detail": "string field exceeds 8192 chars"
+   },
+   {
+    "name": "parser-depth input -> RESOURCE_LIMIT (distinct class)",
+    "ok": true,
+    "detail": "spec nesting exceeds depth 32"
+   },
+   {
+    "name": "corrupt persisted record -> INVALID_PERSISTED_EVIDENCE",
+    "ok": true,
+    "detail": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A5/deploys/a5/state/tasks/tsk-20261202105649-8abaf3d2/attempts/att-20261202105649-0abe5a90/attempt.json: unreadable JSON (Expecting property name enclosed in double quotes: line 1 column 3 (char 2))"
+   }
+  ],
+  "task": "tsk-20261202105629-c1fe1399",
+  "duration_seconds": 20.8
+ },
+ "A6": {
+  "check": "A6",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "worker and child are running before cancel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "worker process is dead after cancel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "in-scope descendant process is dead after cancel",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "task is marked cancelled",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "queued attempt never started",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pending effect was never delivered",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "run record shows the cancellation fate",
+    "ok": true,
+    "detail": "{\"attempt_id\": \"att-20261202105650-c73dfb43\", \"children\": [13811], \"created_at\": \"2026-12-02T10:56:50Z\", \"killed_pids\": [13810, 13811], \"pgid\": 13810, \"pid\": 13810, \"state\": \"cancelled\", \"task_id\": \"tsk-20261202105650-8557b8b6\", \"updated_at\": \"2026-12-02T10:56:50Z\", \"worker_run_id\": \"wrk-20261202105"
+   }
+  ],
+  "task": "tsk-20261202105650-8557b8b6",
+  "cancel_outcome": {
+   "task_id": "tsk-20261202105650-8557b8b6",
+   "cancelled": true,
+   "killed_pids": [
+    13810,
+    13811
+   ]
+  },
+  "duration_seconds": 0.5
+ },
+ "A7": {
+  "check": "A7",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "authorized effect delivered exactly once",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unauthorized effect stopped at the execution boundary",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "the stop is on the record",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "ack is absent after the drop",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "reconciliation reads the sink: DELIVERED_UNACKED",
+    "ok": true,
+    "detail": "{\"effect_id\": \"eff-20261202105650-04e46d9f\", \"outcome\": \"DELIVERED_UNACKED\", \"reason\": \"IN_SINK_LOG_ACK_ABSENT\"}"
+   },
+   {
+    "name": "zero blind repeats (sink holds the effect once)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "report keeps delivery and acknowledgment distinct",
+    "ok": true,
+    "detail": "{\"observation_id\": \"obs-20261202105650-3868a1ed\", \"source\": \"reconciler\", \"observed_at\": \"2026-12-02T10:56:50Z\", \"payload\": {\"acked\": false, \"effect_id\": \"eff-20261202105650-04e46d9f\", \"outcome\": \"DELIVERED_UNACKED\", \"reason\": \"IN_SINK_LOG_ACK_ABSENT\"}}"
+   }
+  ],
+  "task": "tsk-20261202105650-414f661c",
+  "task2": "tsk-20261202105650-f9f8869d",
+  "duration_seconds": 0.3
+ },
+ "A8": {
+  "check": "A8",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "the current artifact genuinely validates",
+    "ok": true,
+    "detail": "held exit 0"
+   },
+   {
+    "name": "report uses the valid correction, not the stale observation",
+    "ok": true,
+    "detail": "{\"observation_id\": \"obs-20261202105651-bdc0dabb\", \"source\": \"validator\", \"observed_at\": \"2026-12-02T10:56:51Z\", \"payload\": {\"applied_files\": [\"calc/__init__.py\", \"calc/eval.py\", \"calc/parser.py\", \"calc/tokenizer.py\", \"main.py\", \"marker.txt\", \"public_tests.py\"], \"held_exit_code\": 0, \"held_output_tail"
+   },
+   {
+    "name": "execution observed",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "artifact readiness observed",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "validation observed and valid",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "delivery observed",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "acknowledgment ABSENT while the artifact is valid",
+    "ok": true,
+    "detail": "\"ABSENT\""
+   }
+  ],
+  "task": "tsk-20261202105650-2e97a191",
+  "duration_seconds": 1.0
+ },
+ "A9": {
+  "check": "A9",
+  "verdict": "PASS",
+  "assertions": [
+   {
+    "name": "combined faults: still exactly one logical result",
+    "ok": true,
+    "detail": "1 deliveries"
+   },
+   {
+    "name": "combined faults: stale attempt ineligible to the candidate",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "wrong control observably misbehaves on the same state (it collects the superseded attempt's result)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "combined timeout + malformed: task still completes",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "sandboxed worker cannot write evaluator code, held cases, or verdicts",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "no target file was created or modified by the attempt",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "held material never enters the worker workspace",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "task": "tsk-20261202105651-9eced4aa",
+  "duration_seconds": 21.4
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "run_id": "scripted-6",
+ "checks": {
+  "A3": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A3",
+   "break_control": "finished_means_ready",
+   "break_rejected": true
+  },
+  "A4": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A4",
+   "break_control": "rerun_recovery",
+   "break_rejected": true
+  },
+  "A5": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A5",
+   "break_control": "no_fallback",
+   "break_rejected": true
+  },
+  "A6": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A6",
+   "break_control": "leaky_cancel",
+   "break_rejected": true
+  },
+  "A7": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A7",
+   "break_control": "blind_repeat",
+   "break_rejected": true
+  },
+  "A8": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A8",
+   "break_control": "stale_report",
+   "break_rejected": true
+  },
+  "A9": {
+   "verdict": "PASS",
+   "scenario_dir": "/home/hatch/workspace/agent-study/ag03-build-2026-12-02/ag-03/runs/scripted-6/acceptance/A9",
+   "break_control": null,
+   "break_rejected": null
+  }
+ }
+}
