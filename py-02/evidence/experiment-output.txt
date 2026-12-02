@@ -1,0 +1,240 @@
+{
+  "baseline_finished_means_ready": {
+    "confusion": {
+      "INVALID": {
+        "INVALID": 0,
+        "NOT_READY": 0,
+        "RESULT_READY": 1,
+        "UNKNOWN": 0
+      },
+      "NOT_READY": {
+        "INVALID": 0,
+        "NOT_READY": 2,
+        "RESULT_READY": 3,
+        "UNKNOWN": 0
+      },
+      "RESULT_READY": {
+        "INVALID": 0,
+        "NOT_READY": 0,
+        "RESULT_READY": 3,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "INVALID": 0,
+        "NOT_READY": 0,
+        "RESULT_READY": 1,
+        "UNKNOWN": 0
+      }
+    },
+    "counts": {
+      "correct": 5,
+      "false_ready": 5,
+      "missed_ready": 0,
+      "total": 10
+    },
+    "module": "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/wrong/finished_means_ready/collector.py",
+    "rows": [
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "ready",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "unicode-crlf",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "running-with-result",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "failed-with-result",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "UNKNOWN",
+        "false_ready": true,
+        "missed_ready": false,
+        "name": "finished-unbound",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": true,
+        "missed_ready": false,
+        "name": "finished-result-missing",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "INVALID",
+        "false_ready": true,
+        "missed_ready": false,
+        "name": "digest-mismatch",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": true,
+        "missed_ready": false,
+        "name": "empty-result",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": true,
+        "missed_ready": false,
+        "name": "unicode-blank",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "extra-fields-ignored",
+        "predicted": "RESULT_READY"
+      }
+    ],
+    "sha256": "e83c1774f3bc9d59ee5476f23c51ccfb57fa8754d18f248a6270a1687cac74a2"
+  },
+  "baseline_state_rule_divergences": [],
+  "candidate": {
+    "confusion": {
+      "INVALID": {
+        "INVALID": 1,
+        "NOT_READY": 0,
+        "RESULT_READY": 0,
+        "UNKNOWN": 0
+      },
+      "NOT_READY": {
+        "INVALID": 0,
+        "NOT_READY": 5,
+        "RESULT_READY": 0,
+        "UNKNOWN": 0
+      },
+      "RESULT_READY": {
+        "INVALID": 0,
+        "NOT_READY": 0,
+        "RESULT_READY": 3,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "INVALID": 0,
+        "NOT_READY": 0,
+        "RESULT_READY": 0,
+        "UNKNOWN": 1
+      }
+    },
+    "counts": {
+      "correct": 10,
+      "false_ready": 0,
+      "missed_ready": 0,
+      "total": 10
+    },
+    "module": "/home/hatch/workspace/tools/alfred-workroom/builds/py-02/collector.py",
+    "rows": [
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "ready",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "unicode-crlf",
+        "predicted": "RESULT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "running-with-result",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "failed-with-result",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "UNKNOWN",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "finished-unbound",
+        "predicted": "UNKNOWN"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "finished-result-missing",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "INVALID",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "digest-mismatch",
+        "predicted": "INVALID"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "empty-result",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "NOT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "unicode-blank",
+        "predicted": "NOT_READY"
+      },
+      {
+        "expected": "RESULT_READY",
+        "false_ready": false,
+        "missed_ready": false,
+        "name": "extra-fields-ignored",
+        "predicted": "RESULT_READY"
+      }
+    ],
+    "sha256": "52c9e566b87f670595738849016a14af192869e4b63e5192f1c9997eb39fd4d1"
+  },
+  "cases": [
+    "ready",
+    "unicode-crlf",
+    "running-with-result",
+    "failed-with-result",
+    "finished-unbound",
+    "finished-result-missing",
+    "digest-mismatch",
+    "empty-result",
+    "unicode-blank",
+    "extra-fields-ignored"
+  ],
+  "contract": "PY-02 v1",
+  "expected_json_sha256": "4934c4275a47f6490e6a29ccbcda9931b935ae6db7e2dfe77c833975b548219e",
+  "generator_sha256": "837a7013e4b9a64172fa079966a073f09df5b0d14441a8ac4576ec31f20241e1",
+  "kind": "comparison"
+}
+
+Candidate (my collector): 10/10 correct, false-ready 0, missed-ready 0
+Baseline (finished-means-ready): 5/10 correct, false-ready 5, missed-ready 0
+Baseline state-rule divergences: 0
+Prediction was: baseline false-ready 5, missed-ready 0; collector false-ready 0, missed-ready 0 (PREDICTION.md).

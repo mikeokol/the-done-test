@@ -1,0 +1,3 @@
+Injection point: pathlib.Path.read_bytes (collector._read_regular, both evidence files)
+PASS metadata-read-error: injection reached 1 time(s) on attempt.json; INVALID / IO_ERROR with null result fields
+PASS result-read-error: injection reached 1 time(s) on result.txt; INVALID / IO_ERROR with null result fields
