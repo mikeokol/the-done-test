@@ -1,0 +1,85 @@
+..............FFFF..............................................
+======================================================================
+FAIL: test_prefix_identity_mismatch (test_collector.TestIdentity.test_prefix_identity_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 248, in test_prefix_identity_mismatch
+    self.check(d, expected=expected_report("INVALID", "IDENTITY_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [115 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'IDENTITY_MISMATCH', [38 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\n',
+-  'status': 'RESULT_READY'}
++  'reason': 'IDENTITY_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_trimmed_identity_mismatch (test_collector.TestIdentity.test_trimmed_identity_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 244, in test_trimmed_identity_mismatch
+    self.check(d, expected=expected_report("INVALID", "IDENTITY_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [115 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'IDENTITY_MISMATCH', [38 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\n',
+-  'status': 'RESULT_READY'}
++  'reason': 'IDENTITY_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_wrong_attempt (test_collector.TestIdentity.test_wrong_attempt)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 220, in test_wrong_attempt
+    self.check(d, expected=expected_report("INVALID", "IDENTITY_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [115 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'IDENTITY_MISMATCH', [38 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\n',
+-  'status': 'RESULT_READY'}
++  'reason': 'IDENTITY_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_wrong_attempt_other_direction (test_collector.TestIdentity.test_wrong_attempt_other_direction)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 231, in test_wrong_attempt_other_direction
+    self.check(d, attempt="try-99",
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [115 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'IDENTITY_MISMATCH', [38 chars]None}
+  {'attempt_id': 'try-99',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\n',
+-  'status': 'RESULT_READY'}
++  'reason': 'IDENTITY_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.446s
+
+FAILED (failures=4)

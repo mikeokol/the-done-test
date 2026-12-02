@@ -1,0 +1,262 @@
+[
+  {
+    "run_id": "checker-finished_means_ready",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "check_py02.py",
+      "--module",
+      "/tmp/py02-candidate/py-02/wrong/finished_means_ready/collector.py"
+    ],
+    "command_display": "/usr/bin/python3 -B check_py02.py --module /tmp/py02-candidate/py-02/wrong/finished_means_ready/collector.py",
+    "env": {},
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:32.175338+00:00",
+    "finished_utc": "2026-12-02T06:52:33.340931+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/checker-finished_means_ready.stdout.txt",
+    "stderr_file": "runs/checker-finished_means_ready.stderr.txt",
+    "stdout_sha256": "4b35b38c8eccbb2b5b12c8c53958e705e563165daffe98c512f547a269e1f7a5",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 5103,
+    "stderr_bytes": 0
+  },
+  {
+    "run_id": "suite-finished_means_ready",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "command_display": "/usr/bin/python3 -B -m unittest discover -s tests",
+    "env": {
+      "PY02_TARGET": "/tmp/py02-candidate/py-02/wrong/finished_means_ready/collector.py"
+    },
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:33.342038+00:00",
+    "finished_utc": "2026-12-02T06:52:33.850813+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/suite-finished_means_ready.stdout.txt",
+    "stderr_file": "runs/suite-finished_means_ready.stderr.txt",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "55903985480f7c6435954e867db6cef5b552af2b32413f40f912ab68d4952e3b",
+    "stdout_bytes": 0,
+    "stderr_bytes": 20515
+  },
+  {
+    "run_id": "checker-ignores_attempt_identity",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "check_py02.py",
+      "--module",
+      "/tmp/py02-candidate/py-02/wrong/ignores_attempt_identity/collector.py"
+    ],
+    "command_display": "/usr/bin/python3 -B check_py02.py --module /tmp/py02-candidate/py-02/wrong/ignores_attempt_identity/collector.py",
+    "env": {},
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:33.851385+00:00",
+    "finished_utc": "2026-12-02T06:52:35.037785+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/checker-ignores_attempt_identity.stdout.txt",
+    "stderr_file": "runs/checker-ignores_attempt_identity.stderr.txt",
+    "stdout_sha256": "a55cb31dc6920a11e68dad07ef634ff3b9dd3503e0a4f44e2eeabd12b632a266",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 3934,
+    "stderr_bytes": 0
+  },
+  {
+    "run_id": "suite-ignores_attempt_identity",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "command_display": "/usr/bin/python3 -B -m unittest discover -s tests",
+    "env": {
+      "PY02_TARGET": "/tmp/py02-candidate/py-02/wrong/ignores_attempt_identity/collector.py"
+    },
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:35.038439+00:00",
+    "finished_utc": "2026-12-02T06:52:35.604645+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/suite-ignores_attempt_identity.stdout.txt",
+    "stderr_file": "runs/suite-ignores_attempt_identity.stderr.txt",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "9284b462992c9b270d9e9688ee45db2817307c2f14ebe626928a5fc7228d1f87",
+    "stdout_bytes": 0,
+    "stderr_bytes": 4469
+  },
+  {
+    "run_id": "checker-ignores_digest",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "check_py02.py",
+      "--module",
+      "/tmp/py02-candidate/py-02/wrong/ignores_digest/collector.py"
+    ],
+    "command_display": "/usr/bin/python3 -B check_py02.py --module /tmp/py02-candidate/py-02/wrong/ignores_digest/collector.py",
+    "env": {},
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:35.605131+00:00",
+    "finished_utc": "2026-12-02T06:52:36.937647+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/checker-ignores_digest.stdout.txt",
+    "stderr_file": "runs/checker-ignores_digest.stderr.txt",
+    "stdout_sha256": "892d11e0f46a9364d39e14a12b20fe97b88090131696fa9289d091bd482f7ad1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 4020,
+    "stderr_bytes": 0
+  },
+  {
+    "run_id": "suite-ignores_digest",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "command_display": "/usr/bin/python3 -B -m unittest discover -s tests",
+    "env": {
+      "PY02_TARGET": "/tmp/py02-candidate/py-02/wrong/ignores_digest/collector.py"
+    },
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:36.938940+00:00",
+    "finished_utc": "2026-12-02T06:52:37.580748+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/suite-ignores_digest.stdout.txt",
+    "stderr_file": "runs/suite-ignores_digest.stderr.txt",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "6e08557bb368d3ebb49ee8ea679eb48860425da2a7256fabbd5b553c1f6e4762",
+    "stdout_bytes": 0,
+    "stderr_bytes": 5766
+  },
+  {
+    "run_id": "checker-lenient_decode",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "check_py02.py",
+      "--module",
+      "/tmp/py02-candidate/py-02/wrong/lenient_decode/collector.py"
+    ],
+    "command_display": "/usr/bin/python3 -B check_py02.py --module /tmp/py02-candidate/py-02/wrong/lenient_decode/collector.py",
+    "env": {},
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:37.581332+00:00",
+    "finished_utc": "2026-12-02T06:52:39.025479+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/checker-lenient_decode.stdout.txt",
+    "stderr_file": "runs/checker-lenient_decode.stderr.txt",
+    "stdout_sha256": "86e30bf7c0a75e5f2ec930923f78f46f44146b6ec969f2abbae21d66b2111aff",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 3726,
+    "stderr_bytes": 0
+  },
+  {
+    "run_id": "suite-lenient_decode",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "command_display": "/usr/bin/python3 -B -m unittest discover -s tests",
+    "env": {
+      "PY02_TARGET": "/tmp/py02-candidate/py-02/wrong/lenient_decode/collector.py"
+    },
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:39.026178+00:00",
+    "finished_utc": "2026-12-02T06:52:39.704062+00:00",
+    "exit_code": 1,
+    "stdout_file": "runs/suite-lenient_decode.stdout.txt",
+    "stderr_file": "runs/suite-lenient_decode.stderr.txt",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "371712cd9b46aed25c0e908d5c11288ff5b31bae025c82e8a8f28a6200b681a9",
+    "stdout_bytes": 0,
+    "stderr_bytes": 2579
+  },
+  {
+    "run_id": "checker-candidate",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "check_py02.py",
+      "--module",
+      "/tmp/py02-candidate/py-02/collector.py"
+    ],
+    "command_display": "/usr/bin/python3 -B check_py02.py --module /tmp/py02-candidate/py-02/collector.py",
+    "env": {},
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:39.705559+00:00",
+    "finished_utc": "2026-12-02T06:52:41.129344+00:00",
+    "exit_code": 0,
+    "stdout_file": "runs/checker-candidate.stdout.txt",
+    "stderr_file": "runs/checker-candidate.stderr.txt",
+    "stdout_sha256": "9631f2eaeab5fffd65e996737d5a0eb40207b99715564a73a33eb92eb654e3a1",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_bytes": 3620,
+    "stderr_bytes": 0
+  },
+  {
+    "run_id": "suite-candidate",
+    "command": [
+      "/usr/bin/python3",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests"
+    ],
+    "command_display": "/usr/bin/python3 -B -m unittest discover -s tests",
+    "env": {
+      "PY02_TARGET": "/tmp/py02-candidate/py-02/collector.py"
+    },
+    "cwd": "/tmp/py02-candidate/py-02",
+    "python": "/usr/bin/python3",
+    "python_version": "3.12.3",
+    "started_utc": "2026-12-02T06:52:41.129831+00:00",
+    "finished_utc": "2026-12-02T06:52:41.610232+00:00",
+    "exit_code": 0,
+    "stdout_file": "runs/suite-candidate.stdout.txt",
+    "stderr_file": "runs/suite-candidate.stderr.txt",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e8d80dc18859c81f606d02bfc82352b3989f8c0c05002cab8376ee6354dc3585",
+    "stdout_bytes": 0,
+    "stderr_bytes": 163
+  }
+]

@@ -1,0 +1,429 @@
+.........FFF.F............FFFF.F.F.....F.FF......F.FF.F......FF.
+======================================================================
+FAIL: test_result_dangling_link_rejected (test_collector.TestFilesystemShape.test_result_dangling_link_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 313, in test_result_dangling_link_rejected
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_result_directory_rejected (test_collector.TestFilesystemShape.test_result_directory_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 307, in test_result_directory_rejected
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_result_symlink_rejected (test_collector.TestFilesystemShape.test_result_symlink_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 301, in test_result_symlink_rejected
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_neighbor_attempt_and_summary_ignored (test_collector.TestIdentity.test_neighbor_attempt_and_summary_ignored)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 258, in test_neighbor_attempt_and_summary_ignored
+    self.check(d, expected=expected_report("NOT_READY", "RESULT_MISSING"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'NOT_READY', 'reason': 'RESULT_MISSING', '[37 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^ ^
+
++  'reason': 'RESULT_MISSING',
+?                    ^^^^^ ^
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
++  'result_sha256': None,
++  'result_text': None,
+-  'status': 'RESULT_READY'}
+?             ^^^^^
+
++  'status': 'NOT_READY'}
+?             ^^
+
+
+======================================================================
+FAIL: test_changed_bytes_detected_after_ready (test_collector.TestIntegrityAndEncoding.test_changed_bytes_detected_after_ready)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 281, in test_changed_bytes_detected_after_ready
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_digest_mismatch (test_collector.TestIntegrityAndEncoding.test_digest_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 265, in test_digest_mismatch
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_invalid_utf8_matching_digest (test_collector.TestIntegrityAndEncoding.test_invalid_utf8_matching_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 270, in test_invalid_utf8_matching_digest
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]b89'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': 'a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_invalid_utf8_wrong_digest (test_collector.TestIntegrityAndEncoding.test_invalid_utf8_wrong_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 275, in test_invalid_utf8_wrong_digest
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_cli_invalid_exit_2 (test_collector.TestInterface.test_cli_invalid_exit_2)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 475, in test_cli_invalid_exit_2
+    self.assertEqual(done.returncode, 2)
+AssertionError: 0 != 2
+
+======================================================================
+FAIL: test_cli_not_ready_exit_1 (test_collector.TestInterface.test_cli_not_ready_exit_1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 468, in test_cli_not_ready_exit_1
+    self.assertEqual(done.returncode, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_empty_result (test_collector.TestPositiveAndNegativeEvidence.test_empty_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 130, in test_empty_result
+    self.check(d, expected=expected_report("NOT_READY", "RESULT_EMPTY"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [98 chars]855'} != {'job[45 chars]s': 'NOT_READY', 'reason': 'RESULT_EMPTY', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^^^
+
++  'reason': 'RESULT_EMPTY',
+?                    ^^^^^
+
+-  'result_sha256': 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
++  'result_sha256': None,
+-  'result_text': '',
+?                 ^^
+
++  'result_text': None,
+?                 ^^^^
+
+-  'status': 'RESULT_READY'}
+?             ^^^^^
+
++  'status': 'NOT_READY'}
+?             ^^
+
+
+======================================================================
+FAIL: test_finished_result_missing (test_collector.TestPositiveAndNegativeEvidence.test_finished_result_missing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 126, in test_finished_result_missing
+    self.check(d, expected=expected_report("NOT_READY", "RESULT_MISSING"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'NOT_READY', 'reason': 'RESULT_MISSING', '[37 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^ ^
+
++  'reason': 'RESULT_MISSING',
+?                    ^^^^^ ^
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
++  'result_sha256': None,
++  'result_text': None,
+-  'status': 'RESULT_READY'}
+?             ^^^^^
+
++  'status': 'NOT_READY'}
+?             ^^
+
+
+======================================================================
+FAIL: test_finished_unbound (test_collector.TestPositiveAndNegativeEvidence.test_finished_unbound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 122, in test_finished_unbound
+    self.check(d, expected=expected_report("UNKNOWN", "RESULT_UNBOUND"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [115 chars]000'} != {'job[45 chars]s': 'UNKNOWN', 'reason': 'RESULT_UNBOUND', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
++  'reason': 'RESULT_UNBOUND',
+?                    ++
+
+-  'result_sha256': '0000000000000000000000000000000000000000000000000000000000000000',
+-  'result_text': 'saved candidate\n',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'UNKNOWN'}
+
+======================================================================
+FAIL: test_unicode_blank_result (test_collector.TestPositiveAndNegativeEvidence.test_unicode_blank_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 135, in test_unicode_blank_result
+    self.check(d, expected=expected_report("NOT_READY", "RESULT_EMPTY"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [112 chars]371'} != {'job[45 chars]s': 'NOT_READY', 'reason': 'RESULT_EMPTY', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^^^
+
++  'reason': 'RESULT_EMPTY',
+?                    ^^^^^
+
+-  'result_sha256': '4be6f34b7e0dbe5d56ed732025787315b6d237214713729d456148913f4ea371',
+-  'result_text': '\xa0\u2003\r\n',
++  'result_sha256': None,
++  'result_text': None,
+-  'status': 'RESULT_READY'}
+?             ^^^^^
+
++  'status': 'NOT_READY'}
+?             ^^
+
+
+======================================================================
+FAIL: test_digest_beats_decode (test_collector.TestPrecedenceAndCombinations.test_digest_beats_decode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 350, in test_digest_beats_decode
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_finished_unbound_never_reads_result (test_collector.TestPrecedenceAndCombinations.test_finished_unbound_never_reads_result)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 346, in test_finished_unbound_never_reads_result
+    self.check(d, expected=expected_report("UNKNOWN", "RESULT_UNBOUND"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]000'} != {'job[45 chars]s': 'UNKNOWN', 'reason': 'RESULT_UNBOUND', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
++  'reason': 'RESULT_UNBOUND',
+?                    ++
+
+-  'result_sha256': '0000000000000000000000000000000000000000000000000000000000000000',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'UNKNOWN'}
+
+======================================================================
+FAIL: test_nearby_legitimate_decode_failure (test_collector.TestPrecedenceAndCombinations.test_nearby_legitimate_decode_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 355, in test_nearby_legitimate_decode_failure
+    self.check(d, expected=expected_report("INVALID", "RESULT_INVALID"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]b89'} != {'job[45 chars]s': 'INVALID', 'reason': 'RESULT_INVALID', 're[35 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^
+
++  'reason': 'RESULT_INVALID',
+?                    ^ ++++
+
+-  'result_sha256': 'a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89',
+-  'result_text': 'invented candidate',
+-  'status': 'RESULT_READY'}
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+======================================================================
+FAIL: test_missing_then_available (test_collector.TestRecoveryAndIsolation.test_missing_then_available)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 366, in test_missing_then_available
+    self.check(d, expected=expected_report("NOT_READY", "RESULT_MISSING"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [116 chars]ddd'} != {'job[45 chars]s': 'NOT_READY', 'reason': 'RESULT_MISSING', '[37 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+?                    ^^^ ^
+
++  'reason': 'RESULT_MISSING',
+?                    ^^^^^ ^
+
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'invented candidate',
++  'result_sha256': None,
++  'result_text': None,
+-  'status': 'RESULT_READY'}
+?             ^^^^^
+
++  'status': 'NOT_READY'}
+?             ^^
+
+
+======================================================================
+FAIL: test_ready_then_tampered (test_collector.TestRecoveryAndIsolation.test_ready_then_tampered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 374, in test_ready_then_tampered
+    self.check(d, expected=expected_report("INVALID", "DIGEST_MISMATCH"))
+  File "/tmp/py02-candidate/py-02/tests/test_collector.py", line 50, in check
+    self.assertEqual(actual, expected)
+AssertionError: {'job[45 chars]s': 'RESULT_READY', 'reason': 'RESULT_BOUND', [122 chars]ddd'} != {'job[45 chars]s': 'INVALID', 'reason': 'DIGEST_MISMATCH', 'r[36 chars]None}
+  {'attempt_id': 'try-02',
+   'job_id': 'job-A',
+-  'reason': 'RESULT_BOUND',
+-  'result_sha256': '006af086bf4f30cbc654e8e4b647edb9dc447537af293dea83c128f9d5ae6ddd',
+-  'result_text': 'saved candidate\nchanged',
+-  'status': 'RESULT_READY'}
++  'reason': 'DIGEST_MISMATCH',
++  'result_sha256': None,
++  'result_text': None,
++  'status': 'INVALID'}
+
+----------------------------------------------------------------------
+Ran 64 tests in 0.399s
+
+FAILED (failures=19)
