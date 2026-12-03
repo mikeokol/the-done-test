@@ -1,0 +1,7 @@
+weak_check candidate=defective n=200 accuracy=1.000 threshold=0.90 verdict=PASS
+strong_check candidate=defective n=200 accuracy=0.000 threshold=0.90 verdict=FAIL
+weak_check candidate=repaired n=200 accuracy=1.000 threshold=0.90 verdict=PASS
+strong_check candidate=repaired n=200 accuracy=1.000 threshold=0.90 verdict=PASS
+results defective_weak=PASS defective_strong=FAIL repaired_weak=PASS repaired_strong=PASS
+acceptance verdict=PASS
+exit_code=0
